@@ -36,10 +36,11 @@ class TaskManager: # 任务调度函数
             print(f"账号{address} 执行每日评论任务")
             currTime = int(time.time())
             key = KeyCoder().decrypt(self.memHandler.data_pool[address].priv_key)
-            bot = Bot(priv_key=key,user_agent=self.memHandler.data_pool[address].user_agent)
+            bot = Bot(priv_key=key)
 
-            bot.newPost(user_agent=self.memHandler.data_pool[address].user_agent)
+            bot.newPost()
             self.memHandler.data_pool[address].lastCommentTime = currTime
+            self.memHandler.data_pool[address].nextCommentTime = currTime+Constants.ONE_DAY+random.randint(1, 2 * 60 * 60)
 
 
             print(f"账号{address} 执行每日评论任务完毕")
@@ -76,9 +77,9 @@ class TaskManager: # 任务调度函数
             hasDoLogin = False
             currTime = int(time.time())
             key = KeyCoder().decrypt(self.memHandler.data_pool[address].priv_key)
-            bot = Bot(priv_key=key, user_agent=self.memHandler.data_pool[address].user_agent)
+            bot = Bot(priv_key=key)
             if not loginInfo or loginInfo['expireAt'] < currTime:
-                bot.walletLogin(user_agent=self.memHandler.data_pool[address].user_agent)
+                bot.walletLogin()
                 hasDoLogin = True
             else:
                 bot.token = loginInfo['login_token']
@@ -87,7 +88,7 @@ class TaskManager: # 任务调度函数
                 self.login_dict[address] = {"login_token": bot.token, "expireAt": currTime + 24 * 60 * 60}
 
             ethBalance = bot.getETHBalance()
-            BPBalance = bot.getMyProfile(user_agent=self.memHandler.data_pool[address].user_agent)
+            BPBalance = bot.getMyProfile()
             print(f"地址{address}的余额为: {BPBalance}")
             self.memHandler.data_pool[address].BPBalance = str(BPBalance)
 
@@ -107,7 +108,7 @@ class TaskManager: # 任务调度函数
             print(f"账号{address} 执行签到任务")
             currTime = int(time.time())
             key = KeyCoder().decrypt(self.memHandler.data_pool[address].priv_key)
-            bot = Bot(priv_key=key,user_agent=self.memHandler.data_pool[address].user_agent)
+            bot = Bot(priv_key=key)
             ethBalance = bot.getETHBalance()
             self.memHandler.data_pool[address].ethBalance = ethBalance
             self.memHandler.data_pool[address].lastRefreshTime = currTime
@@ -137,7 +138,7 @@ class TaskManager: # 任务调度函数
             print(f"账号{address} 执行上链确认任务")
             currTime = int(time.time())
             key = KeyCoder().decrypt(self.memHandler.data_pool[address].priv_key)
-            bot = Bot(priv_key=key,user_agent=self.memHandler.data_pool[address].user_agent)
+            bot = Bot(priv_key=key)
             ethBalance = bot.getETHBalance()
             self.memHandler.data_pool[address].ethBalance = str(ethBalance)
             self.memHandler.data_pool[address].lastRefreshTime = currTime

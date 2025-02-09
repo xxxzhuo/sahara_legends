@@ -38,6 +38,7 @@ class AccountService:
                     accountInDb.lastSendTxTime = memoryAccount.lastSendTxTime
                     accountInDb.lastRefreshTime = memoryAccount.lastRefreshTime
                     accountInDb.lastCommentTime = memoryAccount.lastCommentTime
+                    accountInDb.nextCommentTime = memoryAccount.nextCommentTime
 
                     accountInDb.memo = memoryAccount.memo
 

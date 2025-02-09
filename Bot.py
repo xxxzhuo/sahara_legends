@@ -96,7 +96,7 @@ RPC_URL_LIST = [
 
 
 class Bot:
-    def __init__(self, priv_key, user_agent, proxy=STABLE_PROXY):
+    def __init__(self, priv_key, proxy=STABLE_PROXY):
         self.priv_key = priv_key
         self.address = getPubKeyByPrivKey(self.priv_key)
         self.rpc_url = random.choice(RPC_URL_LIST)
@@ -121,9 +121,9 @@ class Bot:
         except Exception as e:
             print(f"签名失败: {str(e)}")
             return None
-    def walletLogin(self, user_agent):
+    def walletLogin(self):
         headers = {
-            "user-agent": user_agent,
+            "user-agent": self.user_agent,
             "content-type": "application/json",
             "referer": "https://botanix.slogain.gg/",
 
@@ -169,9 +169,9 @@ class Bot:
         except :
             return 0
 
-    def getMyProfile(self, user_agent):  #获取BP余额
+    def getMyProfile(self):  #获取BP余额
         headers = {
-            "user-agent": user_agent,
+            "user-agent": self.user_agent,
             "content-type": "application/json",
             "referer": "https://botanix.slogain.gg/",
             "Authorization": self.token
@@ -192,11 +192,11 @@ class Bot:
         return balance
 
 
-    def newPost(self, user_agent):
+    def newPost(self):
 
-        token = self.walletLogin(user_agent=user_agent)
+        token = self.walletLogin()
         headers = {
-            "user-agent": user_agent,
+            "user-agent": self.user_agent,
             "content-type": "application/json",
             "referer": "https://botanix.slogain.gg/",
             "Authorization": token

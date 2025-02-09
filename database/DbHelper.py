@@ -47,6 +47,7 @@ class UserAccount(Base): # 账号的实体类
     lastSendTxTime = Column(Integer, default=0) # 上次发送交易的时间
     lastRefreshTime = Column(Integer, default=0) # 上次刷新余额的时间
     lastCommentTime = Column(Integer, default=0) # 上次评论时间
+    nextCommentTime = Column(Integer, default=0) # 下次评论时间
     user_agent = Column(String, default=0)
 
     memo = Column(String(312)) # 备注

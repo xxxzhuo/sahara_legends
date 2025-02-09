@@ -60,7 +60,7 @@ def info():
         # print(tmp)
         data2Add = {"address": tmp.address, "ethBalance": tmp.ethBalance, "BPBalance": tmp.BPBalance, "lastCheckinTime": tmp.lastCheckinTime,
                     "lastSendTxTime": tmp.lastSendTxTime,
-                    "nextCheckinTime": tmp.nextCheckinTime, "lastCommentTime": tmp.lastCommentTime,"lastRefreshTime": tmp.lastRefreshTime,
+                    "nextCheckinTime": tmp.nextCheckinTime, "lastCommentTime": tmp.lastCommentTime,"nextCommentTime": tmp.nextCommentTime,"lastRefreshTime": tmp.lastRefreshTime,
                     "memo": tmp.memo
                     }
         res.append(data2Add)

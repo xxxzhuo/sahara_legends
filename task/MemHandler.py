@@ -61,7 +61,7 @@ class MemHandler:
         currTime = int(time.time())
 
         for key, value in self.data_pool.items():
-            if currTime - value.lastCommentTime > Constants.ONE_DAY+random.randint(1, 2 * 60 * 60):
+            if value.nextCommentTime < currTime:
                 validKeys.append(key)
             if len(validKeys) >= self.limit:
                 return validKeys
