@@ -49,6 +49,7 @@ class TaskManager: # 任务调度函数
             if tasks != []:
                 for task in tasks:
                     bot.claimSMShards(task)
+
                     self.memHandler.data_pool[address].lastClaimTime = currTime
                     self.memHandler.data_pool[address].nextClaimTime = currTime + Constants.ONE_DAY + random.randint(1,2 * 60 * 60)
             self.login_tasks[address] = False
@@ -132,6 +133,7 @@ class TaskManager: # 任务调度函数
 
             receipt = bot.getTxReceipt(tx_hash=tx_hash)
             if receipt:
+                self.taskRefreshData(address)
                 self.memHandler.data_pool[address].lastClaimTime = currTime  # 上次签到的时间
                 self.memHandler.data_pool[
                     address].nextClaimTime = currTime + Constants.ONE_DAY + random.randint(1,2 * 60 * 60)  # 下次签到的时间

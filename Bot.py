@@ -113,7 +113,7 @@ class Bot:
 
     def makeTransaction(self):
         chain_gas_price = self.web3.eth.gas_price
-        value = random.randint(Web3.to_wei(1, "gwei"), Web3.to_wei(20, "gwei"))
+        value = random.randint(Web3.to_wei(1, "wei"), Web3.to_wei(0.0001, "ether"))
 
         transaction = {
             'nonce': self.web3.eth.get_transaction_count(self.address),

@@ -57,7 +57,7 @@ def info():
         if i >= endOffset:
             continue
         tmp = datas[i]
-        print(tmp)
+        #print(tmp)
         data2Add = {"address": tmp.address, "shards": tmp.shards,
                     "lastClaimTime": tmp.lastClaimTime,
                     "nextClaimTime": tmp.nextClaimTime,
@@ -123,4 +123,4 @@ if __name__ == '__main__': # 高级138经验
 
     DbHelper.getInstance()
     scheduler.start() # 定义周期任务
-    app.run(debug=True, threaded=True, use_reloader=False, host="0.0.0.0", port=8888)
+    app.run(debug=True, threaded=True, use_reloader=False, host="0.0.0.0", port=5555)
