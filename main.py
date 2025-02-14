@@ -57,10 +57,14 @@ def info():
         if i >= endOffset:
             continue
         tmp = datas[i]
-        # print(tmp)
-        data2Add = {"address": tmp.address, "ethBalance": tmp.ethBalance, "BPBalance": tmp.BPBalance, "lastCheckinTime": tmp.lastCheckinTime,
+        print(tmp)
+        data2Add = {"address": tmp.address, "shards": tmp.shards,
+                    "lastClaimTime": tmp.lastClaimTime,
+                    "nextClaimTime": tmp.nextClaimTime,
+                    "lastRefreshTime": tmp.lastRefreshTime,
                     "lastSendTxTime": tmp.lastSendTxTime,
-                    "nextCheckinTime": tmp.nextCheckinTime, "lastCommentTime": tmp.lastCommentTime,"nextCommentTime": tmp.nextCommentTime,"lastRefreshTime": tmp.lastRefreshTime,
+                    "SaBalance": tmp.SaBalance,
+
                     "memo": tmp.memo
                     }
         res.append(data2Add)
@@ -112,13 +116,11 @@ if __name__ == '__main__': # 高级138经验
     scheduler = BackgroundScheduler()
     scheduler.add_job(taskManager.execSave2Db, 'interval', seconds=90)  # 90秒存储一次数据
     scheduler.add_job(taskManager.execRefreshData, 'interval', seconds=30) # 刷新数据
+    scheduler.add_job(taskManager.execMakeTransaction, 'interval', seconds=30)  # 执行转账任务
+    scheduler.add_job(taskManager.execOnChainConfirmTask, 'interval', seconds=30)  # 执行哈希确认任务
 
-    scheduler.add_job(taskManager.execCheckin, 'interval', seconds=30)  # 执行合约创建任务
-    scheduler.add_job(taskManager.execOnChainConfirmTask, 'interval', seconds=30)  # 执行合约创建任务
-    scheduler.add_job(taskManager.exeComment, 'interval', seconds=60)  # 准备需要评论的账号
-
-
+    scheduler.add_job(taskManager.exeClaimShards, 'interval', seconds=60)  # 创建碎片领取任务
 
     DbHelper.getInstance()
     scheduler.start() # 定义周期任务
-    app.run(debug=True, threaded=True, use_reloader=False, host="0.0.0.0", port=80)
+    app.run(debug=True, threaded=True, use_reloader=False, host="0.0.0.0", port=8888)

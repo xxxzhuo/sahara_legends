@@ -33,8 +33,6 @@ class MemHandler:
     def getUnrefreshedData(self): # 获取未刷新数据的用户
         validKeys = []
         currTime = int(time.time())
-
-
         for key, value in self.data_pool.items():
             if currTime - value.lastRefreshTime > Constants.REFRESH_COOLDOWN:
                 validKeys.append(key)
@@ -43,40 +41,30 @@ class MemHandler:
         return validKeys
 
 
-
-
-    def getCheckinTaskAccounts(self): # 获取需要执行合约的账户
+    def getClaimTaskAccounts(self): # 获取需要执行合约的账户
         validKeys = []
         currTime = int(time.time())
 
         for key, value in self.data_pool.items():
-            if currTime - value.nextCheckinTime > 0 and currTime - value.lastSendTxTime > Constants.ONCHAIN_COOLDOWN and int(value.ethBalance) > Constants.LOW_BALANCE_TRHESHOLD:
+            if currTime - value.nextClaimTime > 0 and currTime - value.lastSendTxTime > Constants.ONCHAIN_COOLDOWN and int(value.SaBalance) > Constants.LOW_BALANCE_TRHESHOLD:
                 validKeys.append(key)
             if len(validKeys) >= self.limit:
                 return validKeys
         return validKeys
-
-    def getCommentTaskAccounts(self): # 获取需要执行评论的账户
-        validKeys = []
-        currTime = int(time.time())
-
-        for key, value in self.data_pool.items():
-            if value.nextCommentTime < currTime:
-                validKeys.append(key)
-            if len(validKeys) >= self.limit:
-                return validKeys
-        return validKeys
-
-
     def getConirmTaskAccounts(self): # 上链需要确认的账户
         validKeys = []
         currTime = int(time.time())
         for key, value in self.data_pool.items():
-            if currTime > value.nextCheckinTime and currTime - value.lastSendTxTime < Constants.ONCHAIN_COOLDOWN:
+            if currTime > value.nextClaimTime and currTime - value.lastSendTxTime < Constants.ONCHAIN_COOLDOWN:
                 validKeys.append(key)
             if len(validKeys) >= 10 * self.limit:
                 return validKeys
         return validKeys
+
+
+
+
+
 
 
 if __name__ == '__main__':

@@ -38,16 +38,18 @@ class UserAccount(Base): # 账号的实体类
     __tablename__ = 'useraccount'
     address = Column(String(64), primary_key=True) # 钱包地址为key
     priv_key = Column(String(length=3192)) # 用户的密码
-    ethBalance = Column(String, default=0) # 用户的ETH余额
-    BPBalance = Column(String, default=0) # 用户的BP余额
 
-    lastCheckinTime = Column(Integer, default=0) # 上次签到的时间
-    nextCheckinTime = Column(Integer, default=0) # 下次签到的时间
-
+    lastClaimTime = Column(Integer, default=0) # 上次领取的时间
+    nextClaimTime = Column(Integer, default=0) # 下次领取的时间
     lastSendTxTime = Column(Integer, default=0) # 上次发送交易的时间
+
+
+
     lastRefreshTime = Column(Integer, default=0) # 上次刷新余额的时间
-    lastCommentTime = Column(Integer, default=0) # 上次评论时间
-    nextCommentTime = Column(Integer, default=0) # 下次评论时间
+    shards = Column(String, default=0)  # 碎片数量
+    SaBalance = Column(String, default=0)  # 碎片数量
+
+
     user_agent = Column(String, default=0)
 
     memo = Column(String(312)) # 备注

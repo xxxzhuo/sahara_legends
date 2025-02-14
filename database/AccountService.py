@@ -30,15 +30,15 @@ class AccountService:
 
                     accountInDb.address = memoryAccount.address
                     accountInDb.priv_key = memoryAccount.priv_key
-                    accountInDb.ethBalance = memoryAccount.ethBalance
-                    accountInDb.BPBalance = memoryAccount.BPBalance
-
-                    accountInDb.lastCheckinTime = memoryAccount.lastCheckinTime
-                    accountInDb.nextCheckinTime = memoryAccount.nextCheckinTime
-                    accountInDb.lastSendTxTime = memoryAccount.lastSendTxTime
+                    accountInDb.shards = memoryAccount.shards
+                    accountInDb.lastClaimTime = memoryAccount.lastClaimTime
+                    accountInDb.nextClaimTime = memoryAccount.nextClaimTime
                     accountInDb.lastRefreshTime = memoryAccount.lastRefreshTime
-                    accountInDb.lastCommentTime = memoryAccount.lastCommentTime
-                    accountInDb.nextCommentTime = memoryAccount.nextCommentTime
+                    accountInDb.lastSendTxTime = memoryAccount.lastSendTxTime
+                    accountInDb.SaBalance = memoryAccount.SaBalance
+
+
+
 
                     accountInDb.memo = memoryAccount.memo
 
