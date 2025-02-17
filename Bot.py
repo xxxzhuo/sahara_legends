@@ -18,6 +18,8 @@ from uniswap_universal_router_decoder import RouterCodec, FunctionRecipient
 
 import json
 
+from task.ua_gen import UA
+
 
 def getUuid():
     # 生成一个随机的字符串,只包含数字和小写字母
@@ -52,8 +54,8 @@ def getProxy(proxy=None):
     }
     return proxies
 
-#STABLE_PROXY = "geo.iproyal.com:12321:mango123:19930712zm_streaming-1_skipispstatic-1"
-STABLE_PROXY = None
+STABLE_PROXY = "geo.iproyal.com:12321:mango123:19930712zm_streaming-1_skipispstatic-1"
+#STABLE_PROXY = None
 
 
 def getPubKeyByPrivKey(privKey): # 通过私钥得到钱包地址
@@ -168,7 +170,7 @@ class Bot:
 
         return challenge
 
-    def makeFlush(self):
+    def makeFlush(self, taskID="1004"):
         headers = {
             "user-agent": self.user_agent,
             "content-type": "application/json",
@@ -176,7 +178,7 @@ class Bot:
             "authorization": "Bearer "+self.token
         }
         payload = {
-            "taskID": "1004",
+            "taskID": taskID,
         }
         # 打印请求信息
        # print("请求 URL:", RPC_URL_FLUSH)
@@ -197,6 +199,9 @@ class Bot:
         response.raise_for_status()
 
         return 0
+
+
+
     def claimShards(self):
         headers = {
             "user-agent": self.user_agent,
@@ -296,7 +301,7 @@ class Bot:
 
         # 打印响应信息
         #print("响应状态码:", response.status_code)
-        #print("响应内容:", response.text)
+        #print("领取碎片响应内容:", response.json())
 
         response.raise_for_status()
 
@@ -330,7 +335,8 @@ class Bot:
 
         response.raise_for_status()
         data = response.json()
-        claimable = [task_id for task_id, info in data.items() if info['status'] == '2']
+
+        claimable = [task_id for task_id, info in data.items() if str(info['status']) == '2']
         if claimable == [] :
             print(f"账号{self.address}当前无可领取碎片的任务")
             return []
@@ -420,18 +426,31 @@ class Bot:
         #print("响应状态码:", response.status_code)
         #print("响应内容:", response.text)
         response.raise_for_status()
-        return 0
+        return response.json()
+
+    def flushAll2(self):
+        task_ids = ["1001","1002","1003","1004","1103","1102","1101","1112","1113","1104","1110","1105","1111","1106","1108","1109"]
+        for task_id in  task_ids:
+            try:
+                self.makeFlush(taskID=task_id)
+            except:
+                pass
+
+        return
 
 if __name__ == '__main__':
     priv_key = "0x05c383559c95351b0b8f050d31aecaa1181de5a24b7b1fca3e202fd79aab30b6"
-    bot = Bot(priv_key=priv_key)
+    bot = Bot(priv_key=priv_key,user_agent=UA.new())
     token = bot.walletLogin()
-    trans = bot.makeTransaction()
-    print(trans)
+    dara = bot.flushAll()
+
+    #trans = bot.makeTransaction()
+    print(dara)
     #tx = bot.makeFlush()
     #shards = bot.claimShards()
     #go = bot.flushAll()
-    #datas = bot.getAllData()
+    datas = bot.getAllData()
+    print(datas)
     #for data in datas:
      #   do = bot.claimSMShards(data)
     #bot.getShardsAmount()

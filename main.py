@@ -119,8 +119,6 @@ if __name__ == '__main__': # 高级138经验
     scheduler.add_job(taskManager.execMakeTransaction, 'interval', seconds=30)  # 执行转账任务
     scheduler.add_job(taskManager.execOnChainConfirmTask, 'interval', seconds=30)  # 执行哈希确认任务
 
-    scheduler.add_job(taskManager.exeClaimShards, 'interval', seconds=60)  # 创建碎片领取任务
-
     DbHelper.getInstance()
     scheduler.start() # 定义周期任务
     app.run(debug=True, threaded=True, use_reloader=False, host="0.0.0.0", port=5555)
