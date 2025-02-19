@@ -96,21 +96,18 @@ class Bot:
         self.tx_hash = None
 
     def sign_message(self, message):
-        """使用私钥对消息进行签名"""
-        try:
-            # 构造符合以太坊签名格式的消息
-            message_bytes = encode_defunct(text=message)
+        # 构造符合以太坊签名格式的消息
+        message_bytes = encode_defunct(text=message)
 
-            # 使用私钥进行签名
-            signed_message = self.web3.eth.account.sign_message(
-                message_bytes,
-                private_key=self.priv_key
-            )
+        # 使用私钥进行签名
+        signed_message = self.web3.eth.account.sign_message(
+            message_bytes,
+            private_key=self.priv_key
+        )
 
-            return signed_message.signature.hex()
-        except Exception as e:
-            print(f"签名失败: {str(e)}")
-            return None
+        return signed_message.signature.hex()
+
+
 
 
     def makeTransaction(self):
@@ -363,49 +360,41 @@ class Bot:
             "referer": "https://faucet.saharalabs.ai/",
             "authorization": "Bearer null"
         }
+        challenge = self.getChallenge()
 
-        try:
-            challenge = self.getChallenge()
+        uuid = getUuid()
+        # uuid = "1c68bdf4-1c33-4bb0-9464-7d9e92142f8"
 
-            uuid = getUuid()
-            #uuid = "1c68bdf4-1c33-4bb0-9464-7d9e92142f8"
+        message = f'Sign in to Sahara!\nChallenge:{challenge}'
+        signature = self.sign_message(message)
 
-            message = f'Sign in to Sahara!\nChallenge:{challenge}'
-            signature = self.sign_message(message)
+        if not signature:
+            print("获取签名失败")
+            return None
 
-            if not signature:
-                print("获取签名失败")
-                return None
+        payload = {
+            "address": self.address,
+            "sig": "0x" + signature,
+            "walletName": "OKX Wallet",
+            "walletUUID": uuid
+        }
 
-            payload = {
-                "address": self.address,
-                "sig": "0x" + signature,
-                "walletName": "OKX Wallet",
-                "walletUUID": uuid
-            }
-
-
-
-            # 打印请求信息
-            #print("请求 URL:", RPC_URL_LOGIN)
-            #print("请求头:", headers)
-            #print("请求数据:", payload)
-            response = requests.post(
-                RPC_URL_LOGIN,
-                json=payload,
-                headers=headers,
-                proxies=getProxy(self.proxy)
-            )
-            # 打印响应信息
-            #print("响应状态码:", response.status_code)
-            #print("响应内容:", response.text)
-            token = response.json()["accessToken"]
-            self.token = token
-            return token
-
-        except:
-            traceback.print_exc()
-            return 0
+        # 打印请求信息
+        # print("请求 URL:", RPC_URL_LOGIN)
+        # print("请求头:", headers)
+        # print("请求数据:", payload)
+        response = requests.post(
+            RPC_URL_LOGIN,
+            json=payload,
+            headers=headers,
+            proxies=getProxy(self.proxy)
+        )
+        # 打印响应信息
+        # print("响应状态码:", response.status_code)
+        # print("响应内容:", response.text)
+        token = response.json()["accessToken"]
+        self.token = token
+        return token
 
     def flushAll(self):
         headers = {
@@ -439,7 +428,7 @@ class Bot:
         return
 
 if __name__ == '__main__':
-    priv_key = "0x05c383559c95351b0b8f050d31aecaa1181de5a24b7b1fca3e202fd79aab30b6"
+    priv_key = ""
     bot = Bot(priv_key=priv_key,user_agent=UA.new())
     token = bot.walletLogin()
     dara = bot.flushAll()

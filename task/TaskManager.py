@@ -45,11 +45,11 @@ class TaskManager: # 任务调度函数
             if tasks != []:
                 for task in tasks:
                     bot.claimSMShards(task)
-                    self.memHandler.data_pool[address].lastClaimTime = currTime
-                    self.memHandler.data_pool[address].nextClaimTime = currTime + Constants.ONE_DAY + random.randint(1, 2 * 60 * 60)
-                    break
-            self.login_tasks[address] = False
 
+                self.login_tasks[address] = False
+                self.memHandler.data_pool[address].lastClaimTime = currTime
+                self.memHandler.data_pool[address].nextClaimTime = currTime + Constants.ONE_DAY + random.randint(1,
+                                                                                                                 2 * 60 * 60)
             print(f"账号{address} 执行碎片领取任务完毕")
 
         except:
@@ -129,7 +129,8 @@ class TaskManager: # 任务调度函数
 
             receipt = bot.getTxReceipt(tx_hash=tx_hash)
             if receipt:
-                self.taskRefreshData(address)
+                #self.taskRefreshData(address)
+
                 self.memHandler.data_pool[address].lastClaimTime = currTime  # 上次签到的时间
                 self.memHandler.data_pool[address].nextClaimTime = currTime + Constants.ONE_DAY + random.randint(1,2 * 60 * 60)  # 下次签到的时间
             print(f"账号{address} 执行上链确认任务完毕")
@@ -159,8 +160,8 @@ class TaskManager: # 任务调度函数
             bot.flushAll2()
             shards = bot.getShardsAmount()
             SaBalance = bot.getSaharaBalance()
-            #print(f"地址{address}的碎片数量为: {shards}")
-            #print(f"地址{address}的账户余额为: {SaBalance}")
+            print(f"地址{address}的碎片数量为: {shards}")
+            print(f"地址{address}的账户余额为: {SaBalance}")
 
             self.memHandler.data_pool[address].shards = str(shards)
             self.memHandler.data_pool[address].SaBalance = str(SaBalance)
