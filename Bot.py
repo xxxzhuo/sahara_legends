@@ -136,6 +136,7 @@ class Bot:
             return None
 
     def getChallenge(self):
+        currentTime = int(time.time())
         headers = {
             "user-agent": self.user_agent,
             "content-type": "application/json",
@@ -144,6 +145,7 @@ class Bot:
         }
         payload = {
             "address": self.address,
+            "timestamp": currentTime
         }
         # 打印请求信息
         #print("请求 URL:", RPC_URL_CHALLENGE)
@@ -161,9 +163,9 @@ class Bot:
         #print("响应状态码:", response.status_code)
         #print("响应内容:", response.text)
 
+
         response.raise_for_status()
         challenge = response.json().get('challenge')
-        #print(challenge)
 
         return challenge
 
@@ -234,6 +236,7 @@ class Bot:
         return 0
 
     def getShardsAmount(self):
+        currentTime = int(time.time())
         headers = {
             "user-agent": self.user_agent,
             "content-type": "application/json",
@@ -247,10 +250,13 @@ class Bot:
         # 打印请求信息
         #print("请求 URL:", RPC_URL_BALANCE)
         #print("请求头:", headers)
-
+        payload = {
+            "timestamp": currentTime
+        }
 
         response = requests.post(
             RPC_URL_SHARDS,
+            json=payload,
             headers=headers,
             proxies=getProxy(self.proxy)
         )
@@ -282,7 +288,8 @@ class Bot:
         }
 
         payload = {
-            "taskID": taskID
+            "taskID": taskID,
+            "timestamp": int(time.time())
         }
         # 打印请求信息
         #print("请求 URL:", RPC_URL_CLAIM)
@@ -312,7 +319,8 @@ class Bot:
             "authorization": "Bearer " + self.token
         }
         payload = {
-            "taskIDs": ["1001", "1002", "1003", "1004", "1103", "1102", "1101", "1112", "1113", "1104", "1110", "1105", "1111", "1106", "1108", "1109", "2001", "2002", "2003", "2004", "2005"],
+            "taskIDs": ["1001", "1002", "1004", "1104", "1110", "1105", "1111", "1106", "1108"],
+            "timestamp": int(time.time())
         }
         # 打印请求信息
         #print("请求 URL:", RPC_URL_DATABATCH)
@@ -354,6 +362,7 @@ class Bot:
 
 
     def walletLogin(self):
+        currentTime = int(time.time())
         headers = {
             "user-agent": self.user_agent,
             "content-type": "application/json",
@@ -375,6 +384,7 @@ class Bot:
         payload = {
             "address": self.address,
             "sig": "0x" + signature,
+            "timestamp": currentTime,
             "walletName": "OKX Wallet",
             "walletUUID": uuid
         }
@@ -393,6 +403,7 @@ class Bot:
         # print("响应状态码:", response.status_code)
         # print("响应内容:", response.text)
         token = response.json()["accessToken"]
+
         self.token = token
         return token
 
