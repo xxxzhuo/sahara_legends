@@ -48,10 +48,10 @@ class MemHandler:
         for key, value in self.data_pool.items():
             if currTime - value.nextClaimTime > 0 and currTime - value.lastSendTxTime > Constants.ONCHAIN_COOLDOWN and int(value.SaBalance) > Constants.LOW_BALANCE_TRHESHOLD:
                 validKeys.append(key)
-            if len(validKeys) >= self.limit:
-                return validKeys
-        return validKeys
+        return            if len(validKeys) >= self.limit:validKeys
+                return  validKeys
     def getConirmTaskAccounts(self): # 上链需要确认的账户
+
         validKeys = []
         currTime = int(time.time())
         for key, value in self.data_pool.items():
